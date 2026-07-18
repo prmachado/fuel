@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sonora</title>
+  <meta name="theme-color" content="#0f0f0f" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <img src="/icon.svg" alt="" class="app__logo" />
+      <h1>Sonora</h1>
+    </header>
+
+    <section id="pair-screen" class="card">
+      <h2>Parear com a TV</h2>
+      <p class="hint">
+        No YouTube Music da TV: abra o menu ou as Configura&ccedil;&otilde;es
+        e procure <strong>&ldquo;Vincular com c&oacute;digo de TV&rdquo;</strong>
+        (ou o &iacute;cone de transmiss&atilde;o). Digite abaixo o c&oacute;digo
+        que aparecer na tela.
+      </p>
+      <form id="pair-form">
+        <input
+          id="pair-code"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          placeholder="Ex: 123 456 789"
+          required
+        />
+        <button type="submit">Parear</button>
+      </form>
+      <p id="pair-error" class="error" hidden></p>
+    </section>
+
+    <section id="control-screen" class="card" hidden>
+      <p class="status-ok">Conectado &agrave; TV</p>
+
+      <div class="transport">
+        <button data-cmd="previous" aria-label="Anterior">&#9198;</button>
+        <button data-cmd="play" aria-label="Tocar">&#9654;</button>
+        <button data-cmd="pause" aria-label="Pausar">&#9208;</button>
+        <button data-cmd="next" aria-label="Pr&oacute;xima">&#9197;</button>
+      </div>
+
+      <div class="volume">
+        <label for="volume-slider">Volume</label>
+        <input type="range" id="volume-slider" min="0" max="100" value="50" />
+      </div>
+
+      <form id="video-form">
+        <label for="video-url">Link ou ID do YouTube</label>
+        <input
+          id="video-url"
+          type="text"
+          placeholder="https://youtube.com/watch?v=..."
+          required
+        />
+        <div class="video-actions">
+          <button type="submit" data-action="playnow">Tocar agora</button>
+          <button type="submit" data-action="queue">Adicionar &agrave; fila</button>
+        </div>
+      </form>
+
+      <p id="control-message" class="hint" role="status"></p>
+
+      <button id="unpair-btn" class="link-btn">Parear com outra TV</button>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

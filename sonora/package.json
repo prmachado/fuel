@@ -1,0 +1,16 @@
+{
+  "name": "sonora",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Controle remoto simples para tocar/pausar/pular musicas do YouTube Music em uma TV (Fire TV, Android TV, etc) a partir do celular.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
