@@ -57,6 +57,15 @@ Depois de abrir `http://SEU-IP:3000` no celular:
 Vai virar um &iacute;cone na tela inicial que abre em tela cheia, como um app
 normal.
 
+### Instalar como APK (Android)
+
+Se preferir um app de verdade em vez do atalho de navegador, tem um wrapper
+Android nativo em [`android/`](./android) &mdash; uma `WebView` simples que
+abre o Sonora. Gera um `.apk` instal&aacute;vel por sideload (fora da Play
+Store). Veja `android/README.md` pra recompilar; o servidor
+(`npm start`) continua sendo necess&aacute;rio do mesmo jeito, o APK s&oacute;
+troca a forma de abrir a p&aacute;gina por um &iacute;cone de app real.
+
 ## Pr&oacute;ximos passos poss&iacute;veis
 
 - Mostrar t&iacute;tulo/capa da m&uacute;sica atual em tempo real (exigiria
