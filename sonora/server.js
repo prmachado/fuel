@@ -3,6 +3,7 @@
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
+const { Bonjour } = require('bonjour-service');
 
 const LOUNGE_BASE = 'https://www.youtube.com/api/lounge';
 
@@ -246,4 +247,16 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Sonora rodando em http://localhost:${PORT}`);
   console.log('Abra esse endereco no navegador do celular (mesma rede) pra controlar a TV.');
+});
+
+// Anuncia o servidor via mDNS (_sonora._tcp.local) pra o app Android achar
+// o IP sozinho na rede, sem precisar digitar na mao.
+const bonjour = new Bonjour();
+bonjour.publish({ name: 'Sonora', type: 'sonora', port: Number(PORT) });
+
+process.on('SIGINT', () => {
+  bonjour.unpublishAll(() => {
+    bonjour.destroy();
+    process.exit(0);
+  });
 });

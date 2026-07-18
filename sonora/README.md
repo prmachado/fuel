@@ -66,6 +66,12 @@ Store). Veja `android/README.md` pra recompilar; o servidor
 (`npm start`) continua sendo necess&aacute;rio do mesmo jeito, o APK s&oacute;
 troca a forma de abrir a p&aacute;gina por um &iacute;cone de app real.
 
+O app Android tenta achar o servidor sozinho na rede via mDNS (bot&atilde;o
+"Procurar", tamb&eacute;m tentado automaticamente na primeira abertura) &mdash;
+o `npm start` anuncia o servi&ccedil;o `_sonora._tcp.local`. Se n&atilde;o
+achar em uns 8s (redes que bloqueiam multicast, comum em alguns roteadores/
+MIUI), cai no campo manual de IP normalmente.
+
 ## Pr&oacute;ximos passos poss&iacute;veis
 
 - Mostrar t&iacute;tulo/capa da m&uacute;sica atual em tempo real (exigiria
